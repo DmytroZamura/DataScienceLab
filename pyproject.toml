@@ -3,13 +3,23 @@ name = "datasciencelab"
 version = "0.1.0"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "hopfield-layers",
+    "hopfieldnetwork>=1.0.1",
     "matplotlib>=3.11.2",
+    "minisom>=2.3.6",
     "numpy>=2.5.4",
     "pandas>=3.1.0",
+    "pmdarima>=2.1.1",
     "python-docx>=1.2.0",
+    "scikit-fuzzy>=0.5.0",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
+    "statsmodels>=0.15.0",
     "tensorflow>=2.21.0",
+    "torch>=2.15.0",
     "ucimlrepo>=0.0.7",
     "xgboost>=3.4.1",
 ]
+
+[tool.uv.sources]
+hopfield-layers = { git = "https://github.com/ml-jku/hopfield-layers" }

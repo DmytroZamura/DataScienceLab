@@ -5,4 +5,11 @@ seaborn>=0.13.2
 scikit-learn>=1.9.1
 xgboost>=3.4.1
 tensorflow>=2.21.0
+hopfieldnetwork>=1.0.1
+torch>=2.15.0
+hopfield-layers @ git+https://github.com/ml-jku/hopfield-layers
 ucimlrepo>=0.0.7
+statsmodels>=0.15.0
+pmdarima>=2.1.1
+minisom>=2.3.6
+scikit-fuzzy>=0.5.0

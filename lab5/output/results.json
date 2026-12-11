@@ -1,0 +1,241 @@
+{
+  "iris": {
+    "shape": [
+      5,
+      5
+    ],
+    "error": 0.05333333333333334,
+    "wrong": 8,
+    "confusion": [
+      [
+        50,
+        0,
+        0
+      ],
+      [
+        0,
+        47,
+        3
+      ],
+      [
+        0,
+        5,
+        45
+      ]
+    ],
+    "quantization_error": 0.08713777802158594,
+    "empty_neurons": 2
+  },
+  "bar": {
+    "n": 1500,
+    "class_counts": [
+      750,
+      750
+    ],
+    "describe": {
+      "std_x": {
+        "mean": 0.1342,
+        "std": 0.1449,
+        "min": 0.0038,
+        "max": 1.7477
+      },
+      "std_y": {
+        "mean": 0.1386,
+        "std": 0.1682,
+        "min": 0.0,
+        "max": 1.6827
+      },
+      "std_z": {
+        "mean": 0.1601,
+        "std": 0.1847,
+        "min": 0.0,
+        "max": 1.2782
+      },
+      "mean_mag": {
+        "mean": 0.2036,
+        "std": 0.2406,
+        "min": 0.006,
+        "max": 1.8583
+      },
+      "std_mag": {
+        "mean": 0.1574,
+        "std": 0.1488,
+        "min": 0.02,
+        "max": 1.209
+      },
+      "min_mag": {
+        "mean": 0.0323,
+        "std": 0.0879,
+        "min": 0.0,
+        "max": 0.9511
+      },
+      "max_mag": {
+        "mean": 1.1951,
+        "std": 1.1593,
+        "min": 0.1129,
+        "max": 8.8219
+      },
+      "jerk": {
+        "mean": 0.0663,
+        "std": 0.0864,
+        "min": 0.0038,
+        "max": 0.9213
+      },
+      "zcr": {
+        "mean": 0.1575,
+        "std": 0.0728,
+        "min": 0.0025,
+        "max": 0.4227
+      },
+      "skew_mag": {
+        "mean": 2.882,
+        "std": 2.0727,
+        "min": -0.8796,
+        "max": 17.7943
+      },
+      "kurt_mag": {
+        "mean": 16.7824,
+        "std": 29.6044,
+        "min": -1.9693,
+        "max": 316.7343
+      }
+    },
+    "sizes": [
+      {
+        "shape": [
+          1,
+          2
+        ],
+        "quantization_error": 0.3832702872551586,
+        "empty_neurons": 0,
+        "error_train": 0.4876190476190476,
+        "error_test": 0.5111111111111111,
+        "n_iter": 5000,
+        "sigma": 0.5
+      },
+      {
+        "shape": [
+          2,
+          2
+        ],
+        "quantization_error": 0.32220653819724626,
+        "empty_neurons": 0,
+        "error_train": 0.44857142857142857,
+        "error_test": 0.44,
+        "n_iter": 5000,
+        "sigma": 0.5
+      },
+      {
+        "shape": [
+          3,
+          3
+        ],
+        "quantization_error": 0.2612062032637358,
+        "empty_neurons": 0,
+        "error_train": 0.43333333333333335,
+        "error_test": 0.4666666666666667,
+        "n_iter": 5000,
+        "sigma": 1.0
+      },
+      {
+        "shape": [
+          5,
+          5
+        ],
+        "quantization_error": 0.1922960667784476,
+        "empty_neurons": 0,
+        "error_train": 0.3933333333333333,
+        "error_test": 0.4222222222222222,
+        "n_iter": 12500,
+        "sigma": 1.0
+      },
+      {
+        "shape": [
+          7,
+          7
+        ],
+        "quantization_error": 0.16556039273553666,
+        "empty_neurons": 1,
+        "error_train": 0.37047619047619046,
+        "error_test": 0.43333333333333335,
+        "n_iter": 24500,
+        "sigma": 1.4
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "quantization_error": 0.1509055056379209,
+        "empty_neurons": 3,
+        "error_train": 0.35333333333333333,
+        "error_test": 0.4444444444444444,
+        "n_iter": 50000,
+        "sigma": 2.0
+      },
+      {
+        "shape": [
+          15,
+          15
+        ],
+        "quantization_error": 0.14245293197111622,
+        "empty_neurons": 9,
+        "error_train": 0.2904761904761905,
+        "error_test": 0.45111111111111113,
+        "n_iter": 112500,
+        "sigma": 3.0
+      }
+    ],
+    "best": {
+      "shape": [
+        5,
+        5
+      ],
+      "quantization_error": 0.1922960667784476,
+      "empty_neurons": 0,
+      "error_train": 0.3933333333333333,
+      "error_test": 0.4222222222222222,
+      "n_iter": 12500,
+      "sigma": 1.0,
+      "confusion": [
+        [
+          95,
+          130
+        ],
+        [
+          60,
+          165
+        ]
+      ],
+      "sensitivity": 0.7333333333333333,
+      "specificity": 0.4222222222222222
+    },
+    "two_clusters": {
+      "shape": [
+        1,
+        2
+      ],
+      "quantization_error": 0.3832702872551586,
+      "empty_neurons": 0,
+      "error_train": 0.4876190476190476,
+      "error_test": 0.5111111111111111,
+      "n_iter": 5000,
+      "sigma": 0.5,
+      "counts": [
+        [
+          272,
+          259
+        ],
+        [
+          253,
+          266
+        ]
+      ]
+    },
+    "purity": {
+      "mean": 0.6066666666666667,
+      "above80": 2,
+      "non_empty": 25
+    }
+  }
+}
