@@ -5,6 +5,17 @@
       false,
       true
     ],
+    "hopfield_train_52": [
+      true,
+      true,
+      true
+    ],
+    "zero_net": [
+      [
+        "2",
+        11
+      ]
+    ],
     "bam_train": [
       [
         true,

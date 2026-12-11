@@ -80,8 +80,11 @@ def fmt_vec(v):
 class Hopfield:
     """Мережа Хопфілда на основі пакета hopfieldnetwork (синхронне оновлення станів нейронів)."""
 
-    def __init__(self, patterns, rule="hebb"):
+    def __init__(self, patterns, rule="hebb", zero="package"):
+        """zero - що робить нейрон при нульовому сумарному вході net = 0:
+        "package" - як у пакеті hopfieldnetwork (стає +1); "keep" - за формулою 5.2 (зберігає попередній стан)."""
         P = np.asarray(patterns, dtype=float)
+        self.zero = zero
         self.net = HopfieldNetwork(N=P.shape[1])
         if rule == "hebb":
             # Правило Хебба: W = (1/n) * sum(x_i^T x_i), діагональ нульова - пакет додає кожен еталон до W
@@ -103,7 +106,11 @@ class Hopfield:
         self.net.set_initial_neurons_state(np.asarray(x, dtype=float).copy())
         for step in range(1, max_steps + 1):
             prev = self.net.S.copy()
-            self.net.update_neurons(1, "sync")  # один синхронний крок: s <- sign(W s)
+            if self.zero == "package":
+                self.net.update_neurons(1, "sync")  # один синхронний крок пакета: s <- sign(W s), при net = 0 -> +1
+            else:
+                net = self.net.w @ self.net.S  # той самий крок за формулою 5.2: при net = 0 стан не змінюється
+                self.net.S = np.where(net > 1e-12, 1.0, np.where(net < -1e-12, -1.0, self.net.S))
             if np.array_equal(self.net.S, prev):
                 return self.net.S.astype(float), step
         return self.net.S.astype(float), max_steps
@@ -151,6 +158,19 @@ for i, p in enumerate(numbers):
     log(fmt_vec(p))
     log(chars_numbers[i], "-", ok, "| кроків:", steps)
 
+# Варіант за формулою 5.2 методичних вказівок: ті самі ваги, але при net = 0 нейрон зберігає попередній стан
+net_numbers_52 = Hopfield(numbers, rule="hebb", zero="keep")
+log("\nТа сама мережа, але при net = 0 нейрон зберігає попередній стан (формула 5.2):")
+ex_hop_52 = []
+for i, p in enumerate(numbers):
+    out, steps = net_numbers_52.run(p)
+    ok = bool(np.array_equal(out, p))
+    ex_hop_52.append(ok)
+    log(chars_numbers[i], "-", ok, "| кроків:", steps)
+zero_net = [(chars_numbers[i], int(k)) for i, p in enumerate(numbers)
+            for k in np.flatnonzero(np.abs(net_numbers.W @ p) < 1e-12)]
+log("Нейрони з нульовим входом net при поданні еталона (цифра, номер пікселя 0-14):", zero_net)
+
 bam_numbers = BAM(numbers, codes)
 log("\nМатриця ваг BAM 15x3 (W = sum X_i^T Y_i):")
 log(bam_numbers.Wf.astype(int).T)
@@ -171,11 +191,13 @@ log("\nTest on defaced 3 (змінено пікселів:", int((test_numbers !
 out, steps = net_numbers.run(test_numbers)
 ex_def_hop = bool(np.array_equal(out, numbers[2]))
 log("Хопфілд:", fmt_vec(out), ex_def_hop, "Sim. steps", steps)
+out52, steps52 = net_numbers_52.run(test_numbers)
+log("Хопфілд (формула 5.2):", fmt_vec(out52), bool(np.array_equal(out52, numbers[2])), "Sim. steps", steps52)
 xr, yr, steps_b = bam_numbers.run(test_numbers)
 ex_def_bam = bool(np.array_equal(yr, codes[2]))
 log("BAM: код", fmt_vec(yr), ex_def_bam, "| образ відновлено:", bool(np.array_equal(xr, numbers[2])),
     "Sim. steps", steps_b)
-RESULTS["example"] = {"hopfield_train": ex_hop, "bam_train": ex_bam, "defaced_hopfield": ex_def_hop,
+RESULTS["example"] = {"hopfield_train": ex_hop, "hopfield_train_52": ex_hop_52, "zero_net": zero_net, "bam_train": ex_bam, "defaced_hopfield": ex_def_hop,
                       "defaced_hopfield_steps": steps, "defaced_bam": ex_def_bam,
                       "overlap": (numbers @ numbers.T / 15).round(3).tolist()}
 log("Перекриття еталонів (x_i . x_j / n):\n", np.round(numbers @ numbers.T / 15, 3))
